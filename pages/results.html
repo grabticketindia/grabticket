@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Search Results — GrabTicket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css?v=10">
+<link rel="icon" href="../favicon.ico">
+</head>
+<body>
+<div id="gt-header"></div>
+
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">Home</a> › <b id="crumb">Results</b></div>
+  <div class="results-head">
+    <div><h1 id="res-title">Results</h1><p id="res-sub"></p></div>
+    <button class="btn-search" style="padding:11px 22px;font-size:13.5px" onclick="history.back()">Modify search</button>
+  </div>
+
+  <div class="sortbar" id="sortbar">
+    <button data-sort="popular" class="on">Popular</button>
+    <button data-sort="price">Price: Low to High</button>
+    <button data-sort="duration">Duration</button>
+    <button data-sort="rating">Top Rated</button>
+  </div>
+
+  <div class="layout">
+    <aside class="filters" id="filters"></aside>
+    <div id="results"></div>
+  </div>
+</div>
+
+<div id="gt-footer"></div>
+<div class="overlay" id="gt-modal"><div class="modal"><div class="modal-body"></div></div></div>
+
+<script src="../assets/js/icons.js?v=2"></script>
+<script src="../assets/js/data.js?v=2"></script>
+<script src="../assets/js/common.js?v=5"></script>
+<script src="../assets/js/results.js?v=2"></script>
+</body>
+</html>

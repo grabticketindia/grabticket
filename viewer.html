@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Video Frame Inspector</title>
+<style>
+body { background: #111; color: #eee; font-family: sans-serif; margin: 20px; }
+h1 { font-size: 18px; }
+#main-wrap { display: flex; gap: 20px; margin-bottom: 20px; }
+video { max-width: 700px; max-height: 450px; background: #000; border: 2px solid #333; }
+#status { margin: 10px 0; font-size: 14px; color: #4ade80; }
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.frame-card { background: #222; border-radius: 6px; padding: 6px; border: 1px solid #444; }
+.frame-card .time { font-size: 12px; font-weight: bold; color: #38bdf8; margin-bottom: 4px; }
+.frame-card canvas { width: 100%; height: auto; display: block; border-radius: 4px; background: #000; }
+</style>
+</head>
+<body>
+<h1>MMT Video Frame-by-Frame Inspector (5.88s total)</h1>
+<div id="status">Loading video...</div>
+<div id="main-wrap">
+  <video id="v" src="video2.m4v" controls playsinline muted></video>
+  <div id="controls">
+    <p>Current: <b id="curTime">0</b>s / <span id="dur">0</span>s</p>
+    <div style="display:flex;flex-wrap:wrap;gap:4px;max-width:400px" id="timeBtns"></div>
+  </div>
+</div>
+<h2>Extracted Filmstrip (Every 0.5s)</h2>
+<div class="strip" id="filmstrip"></div>
+
+<script>
+const v = document.getElementById('v');
+const status = document.getElementById('status');
+const filmstrip = document.getElementById('filmstrip');
+const curTime = document.getElementById('curTime');
+const durEl = document.getElementById('dur');
+const timeBtns = document.getElementById('timeBtns');
+
+v.addEventListener('timeupdate', () => {
+  curTime.textContent = v.currentTime.toFixed(2);
+});
+
+v.addEventListener('loadedmetadata', async () => {
+  const dur = v.duration;
+  durEl.textContent = dur.toFixed(2);
+  status.textContent = `Metadata loaded. Duration: ${dur.toFixed(2)}s. Extracting frames...`;
+
+  // Create quick jump buttons for every 0.5s
+  for (let s = 0; s <= Math.floor(dur); s += 0.5) {
+    const btn = document.createElement('button');
+    btn.textContent = s + 's';
+    btn.style.cssText = 'padding:4px 8px;cursor:pointer;';
+    btn.onclick = () => { v.currentTime = s; };
+    timeBtns.appendChild(btn);
+  }
+
+  // Extract frames every 0.5 second
+  const timestamps = [];
+  for (let t = 0; t <= dur; t += 0.5) {
+    timestamps.push(Math.min(t, dur - 0.05));
+  }
+
+  for (let i = 0; i < timestamps.length; i++) {
+    const t = timestamps[i];
+    await seekTo(t);
+    const card = document.createElement('div');
+    card.className = 'frame-card';
+    card.id = `card_${i}`;
+    const timeLabel = document.createElement('div');
+    timeLabel.className = 'time';
+    timeLabel.textContent = `Frame ${i} @ ${t.toFixed(1)}s`;
+    card.appendChild(timeLabel);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = v.videoWidth || 1280;
+    canvas.height = v.videoHeight || 720;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+    card.appendChild(canvas);
+    filmstrip.appendChild(card);
+    status.textContent = `Extracted ${i + 1} / ${timestamps.length} frames...`;
+  }
+  status.textContent = `All ${timestamps.length} frames extracted! Ready for inspection.`;
+  window.FRAMES_READY = true;
+});
+
+function seekTo(t) {
+  return new Promise(resolve => {
+    const onSeek = () => {
+      v.removeEventListener('seeked', onSeek);
+      // small delay to let frame render
+      setTimeout(resolve, 80);
+    };
+    v.addEventListener('seeked', onSeek);
+    v.currentTime = t;
+  });
+}
+</script>
+</body>
+</html>

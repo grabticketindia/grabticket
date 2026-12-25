@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrabTicket — Flights, Hotels, Hostels, Buses, Trains & Holiday Packages</title>
+<meta name="description" content="Compare and book flights, hotels, hostels, villas, buses, trains, cabs and holiday packages across top travel brands at the best price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+<div id="gt-header"></div>
+
+<div class="hero">
+  <div class="hero-img-layer hero-img-1"></div>
+  <div class="hero-img-layer hero-img-2"></div>
+  <div class="wrap">
+    <h1>Book flights, hotels, buses &amp; more — at the lowest price, guaranteed.</h1>
+    <p class="sub">We compare prices across MakeMyTrip, Cleartrip, Booking.com and 200+ partners so you never overpay.</p>
+    <div class="trust"><span>✓ Best-price promise</span><span>✓ No hidden convenience fee</span><span>✓ 24×7 human support</span><span>✓ Instant refunds</span></div>
+  </div>
+</div>
+
+<div class="wrap search-shell">
+  <div class="cat-strip"><div class="cat-row" id="cat-row" role="tablist"></div></div>
+  <div class="widget" id="widget-panel"></div>
+</div>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><h2>Offers for you</h2><p>Handpicked deals refreshed every day — tap to copy a code.</p></div><a class="view-all" href="pages/results.html?kind=packages">View all offers →</a></div>
+  <div class="offers" id="offers"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><h2>Trending destinations</h2><p>Flights from Delhi · prices include taxes, per person.</p></div><a class="view-all" href="pages/results.html?kind=flights&from=DEL&to=GOI">Explore flights →</a></div>
+  <div class="dests" id="dests"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><h2>Trending flight routes</h2><p>Most-searched routes this week by GrabTicket travellers.</p></div></div>
+  <div class="routes" id="routes"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><h2>Everything for your trip, in one place</h2><p>From the first search to the final boarding pass.</p></div></div>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div><h2>Why travellers grab with us</h2><p>1.4 crore happy travellers and counting.</p></div></div>
+  <div class="why">
+    <div class="why-card"><div class="ic">💸</div><h3>Lowest price, always</h3><p>We scan 200+ airline, hotel and OTA partners in real time. Find it cheaper within 24 hours and we refund double the difference.</p></div>
+    <div class="why-card"><div class="ic">🛡️</div><h3>Zero-risk booking</h3><p>Verified partners, secure payments and clear cancellation terms on every listing. If a partner fails you, we rebook you free.</p></div>
+    <div class="why-card"><div class="ic">⚡</div><h3>Instant refunds</h3><p>Cancelled plans happen. Most refunds land in your bank within 3–5 working days — tracked live in your inbox.</p></div>
+    <div class="why-card"><div class="ic">🎧</div><h3>24×7 human support</h3><p>Real travel experts on call, chat and WhatsApp — in English, Hindi and 8 regional languages, whenever you need them.</p></div>
+  </div>
+
+  <div class="appband">
+    <div>
+      <h2>Your trips, in your pocket</h2>
+      <p>Get app-only fares up to ₹2,000 cheaper, live flight &amp; bus tracking, and one-tap rebooking.</p>
+      <a class="store-btn" href="#" onclick="event.preventDefault();GT.toast('GrabTicket app link sent to your phone')">🍎 <span>Download on the<span>App Store</span></span></a>
+      <a class="store-btn" href="#" onclick="event.preventDefault();GT.toast('GrabTicket app link sent to your phone')" style="margin-left:10px">▶ <span>Get it on<span>Google Play</span></span></a>
+    </div>
+    <div class="phone-row">
+      <div class="promo-card"><b>₹1,200 off</b><p>First flight booking on the app with code <b>APPFLY</b></p></div>
+      <div class="promo-card" style="background:linear-gradient(160deg,#1a73d2,#0b2a4d)"><b>Free hostels</b><p>Stay 6 nights, get the 7th free on hostels above ₹999</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div id="gt-footer"></div>
+<div class="overlay" id="gt-modal"><div class="modal"><div class="modal-body"></div></div></div>
+
+<script src="assets/js/icons.js?v=4"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/common.js?v=5"></script>
+<script src="assets/js/widget.js?v=6"></script>
+<script>
+  // Offers
+  document.getElementById('offers').innerHTML = GT.offers.map(o=>`
+    <article class="offer"><span class="tag">${o.tag}</span><h3>${o.title}</h3><p>${o.text}</p>
+    <div class="code-row"><span class="code">${o.code}</span><button class="copy-btn" data-code="${o.code}">Copy code</button></div></article>`).join('');
+  document.querySelectorAll('.copy-btn').forEach(b=>b.addEventListener('click',()=>{
+    const code=b.dataset.code;
+    (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>{b.textContent='Copied ✓';b.classList.add('copied');GT.toast('Code '+code+' copied — apply it at checkout');}).catch(()=>GT.toast('Use code '+code+' at checkout'));
+    setTimeout(()=>{b.textContent='Copy code';b.classList.remove('copied')},2200);
+  }));
+
+  // Destinations
+  document.getElementById('dests').innerHTML = GT.destinations.map(d=>`
+    <article class="dest" onclick="location.href='pages/results.html?kind=flights&from=DEL&to=${d.code}'">
+      <img src="${d.img}" alt="${d.name}" loading="lazy">
+      <span class="from">Flights from <b>₹${d.from.toLocaleString('en-IN')}</b></span>
+      <div class="ov"><h3>${d.name}</h3><p>${d.blurb}</p></div>
+    </article>`).join('');
+
+  // Trending routes
+  document.getElementById('routes').innerHTML = `
+    <div class="route-row head"><span>Route</span><span class="hide-m">Frequency</span><span>Starting at</span><span></span><span></span></div>` +
+    GT.trendingRoutes.map(r=>{
+      const a=GT.cityByCode(r.from), b=GT.cityByCode(r.to);
+      return `<div class="route-row">
+        <span class="city">${a.city} <span>${a.code} → ${b.code}</span></span>
+        <span class="hide-m" style="color:var(--muted)">${r.times}</span>
+        <span style="color:var(--muted)">${b.city}</span>
+        <span class="price">₹${r.price.toLocaleString('en-IN')}</span>
+        <button class="mini-btn" onclick="location.href='pages/results.html?kind=flights&from=${r.from}&to=${r.to}'">View flights</button>
+      </div>`;}).join('');
+
+  // Category tiles
+  const tileMeta = {
+    flights:['Flights','2 Lakh+ routes'], hotels:['Hotels','4 Lakh+ properties'], villas:['Villas & Homestays','25,000+ stays'],
+    packages:['Holiday Packages','Customised trips'], trains:['Trains','IRCTC e-ticketing'], buses:['Buses','3,500+ operators'],
+    cabs:['Cabs','Airport transfers'], tours:['Tours & Attractions','Skip-the-line tickets'], visa:['Visa','98% approval guidance'],
+    forex:['Forex Card & Currency','Zero-markup rates'], insurance:['Travel Insurance','From ₹499/trip']
+  };
+  document.getElementById('tiles').innerHTML = GT_CATEGORIES.map(c=>`
+    <a class="tile" href="index.html?cat=${c.id}">
+      <div class="ic" style="color:var(--blue)">${GT_ICONS[c.id].replace('width','data-w').replace('<svg','<svg width="38" height="38"')}</div>
+      <h3>${tileMeta[c.id][0]}</h3><p>${tileMeta[c.id][1]}</p>
+    </a>`).join('');
+</script>
+</body>
+</html>

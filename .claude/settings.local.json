@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m http.server 4173)",
+      "Bash(open \"http://localhost:4173/pages/results.html?kind=flights&from=DEL&to=BOM\")",
+      "WebFetch(domain:localhost)",
+      "Bash(curl -s \"http://localhost:4173/pages/results.html?kind=trains&from=DEL&to=BOM&date=2026-12-18\")",
+      "Bash(curl -s -o /tmp/trains.html -w \"%{http_code}\" \"http://localhost:4173/pages/results.html?kind=trains&from=DEL&to=BOM&date=2026-12-18\")",
+      "Bash(curl -s -o /tmp/test.html -w \"%{http_code}\" \"http://127.0.0.1:4173/pages/results.html?kind=trains&from=DEL&to=BOM&date=2026-12-18\")",
+      "Bash(curl -s -o /tmp/test2.html -w \"%{http_code}\" \"http://localhost:4173/index.html\")",
+      "Bash(open \"http://localhost:4173/pages/results.html?kind=trains&from=DEL&to=BOM&date=2026-12-18\")",
+      "Bash(mkdir -p .claude/plans)",
+      "Bash(python3 -c ' *)",
+      "Bash(node -e ' *)",
+      "WebFetch(domain:claude.ai)",
+      "Bash(export CFFIXED_USER_HOME=\"$HOME\")",
+      "Bash(clang -framework AVFoundation -framework CoreMedia -framework AppKit -framework Foundation -o __TRACKED_VAR__/mmt2_frames/extract2 __TRACKED_VAR__/mmt2_frames/extract2.m)",
+      "Bash(python3 -c \"import sys; print\\(sys.version\\)\")",
+      "Bash(python3 -c \"import urllib.request; print\\(urllib.request.urlopen\\('http://127.0.0.1:4173/index.html', timeout=3\\).status\\)\")",
+      "Bash(grep -nC 10 \"window.addEventListener\\('scroll'\" /Users/ahmadjowhar/grabticket/assets/js/widget.js)",
+      "Read(//Users/ahmadjowhar/Desktop/untitled folder/**)",
+      "Bash(python3 -c \"from PIL import Image; im=Image.open\\('/Users/ahmadjowhar/Desktop/untitled folder/logo.png'\\); print\\(im.size, im.mode\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:4173/assets/css/style.css?v=9\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:4173/assets/img/logo.png\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:4173/favicon.ico\")",
+      "Bash(curl -s http://localhost:4173/assets/css/style.css?v=9)",
+      "Bash(curl -s 'http://localhost:4173/assets/css/style.css?v=9')",
+      "Bash(curl -s \"http://localhost:4173/assets/css/style.css?v=9\")",
+      "Read(//tmp/**)"
+    ]
+  }
+}
